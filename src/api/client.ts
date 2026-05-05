@@ -151,6 +151,12 @@ export class PajGpsClient {
       dateTo: to,
     });
   }
+
+  async getSensorData(deviceId: number): Promise<{ voltage_v: number; raw: unknown }> {
+    const response = await this.request<{ success: { volt?: number } }>("GET", `/sensordata/last/${deviceId}`);
+    const voltMv = response.success?.volt ?? 0;
+    return { voltage_v: voltMv / 1000, raw: response.success };
+  }
 }
 
 export class PajApiError extends Error {

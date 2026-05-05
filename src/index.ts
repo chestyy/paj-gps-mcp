@@ -8,6 +8,7 @@ import { PajGpsClient } from "./api/client.js";
 import { getDeviceTools } from "./tools/devices.js";
 import { getPositionTools } from "./tools/positions.js";
 import { getAlertTools } from "./tools/alerts.js";
+import { getSensorTools } from "./tools/sensors.js";
 
 const email = process.env.PAJ_GPS_EMAIL;
 const password = process.env.PAJ_GPS_PASSWORD;
@@ -23,6 +24,7 @@ const allTools = {
   ...getDeviceTools(client),
   ...getPositionTools(client),
   ...getAlertTools(client),
+  ...getSensorTools(client),
 };
 
 const server = new Server(
